@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHA-256 Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="scan-line"></div>
+    
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+            
+            <div class="header">
+                <h1>SHA-256</h1>
+                <div class="subtitle">Криптографічне хешування</div>
+            </div>
+
+            <!-- Генерація хешу -->
+            <div class="section">
+                <div class="section-label">[HASH GENERATOR]</div>
+                <label for="inputText">Введіть текст:</label>
+                <textarea 
+                    id="inputText" 
+                    placeholder="Введіть текст для хешування..."
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <button id="hashButton" class="button">
+                <span>Згенерувати хеш</span>
+            </button>
+
+            <div class="section" id="hashOutputSection" style="opacity: 0; transition: opacity 0.3s;">
+                <label>SHA-256 хеш:</label>
+                <div class="output-box" id="hashOutput">
+                    <span class="placeholder">Хеш з'явиться тут...</span>
+                </div>
+                <button id="copyHashButton" class="copy-button">
+                    Копіювати
+                </button>
+            </div>
+
+            <!-- Розшифрування (перевірка) -->
+            <div class="section" style="margin-top: 40px;">
+                <div class="section-label">[HASH DECODER]</div>
+                <label for="decodeText">Оригінальний текст:</label>
+                <input 
+                    type="text" 
+                    id="decodeText" 
+                    placeholder="Введіть текст для перевірки..."
+                />
+                
+                <label for="decodeHash" style="margin-top: 15px;">Хеш для порівняння:</label>
+                <input 
+                    type="text" 
+                    id="decodeHash" 
+                    placeholder="Введіть хеш..."
+                />
+            </div>
+
+            <button id="decodeButton" class="button">
+                <span>Перевірити збіг</span>
+            </button>
+
+            <div class="section" id="decodeOutputSection" style="opacity: 0; transition: opacity 0.3s;">
+                <div class="output-box" id="decodeOutput">
+                    <span class="placeholder">Результат з'явиться тут...</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠ Увага:</strong>
+                SHA-256 — це одностороння хеш-функція. Неможливо "розшифрувати" хеш назад до оригінального тексту. Можна лише перевірити, чи відповідає конкретний текст даному хешу.
+            </div>
+
+            <div class="info-section">
+                <div class="info-item">
+                    <div class="info-label">Довжина хешу</div>
+                    <div class="info-value">256 біт (64 hex)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Алгоритм</div>
+                    <div class="info-value">SHA-2 Family</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Монітор подій -->
+        <div class="monitor">
+            <div class="monitor-header">
+                <div class="monitor-title">Event Monitor</div>
+                <div class="monitor-subtitle">Логування всіх операцій</div>
+            </div>
+            <div class="events-list" id="eventsList">
+                <div class="event-item">
+                    <div class="event-time">--:--:--</div>
+                    <div class="event-type">System Ready</div>
+                    <div class="event-details">SHA-256 система готова до роботи</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
